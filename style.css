@@ -1,0 +1,274 @@
+/* ==========================================================================
+   JORNADA ESCOLAR — TABULEIRO 48 CASAS (13x13) & PROVAS SURPRESAS
+   ========================================================================== */
+
+:root {
+  --bg-cream: #f5f1e8;
+  --surface-paper: #faf7f2;
+  --board-base: #e7e0d2;
+  --ink-dark: #0f172a;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--bg-cream);
+  background-image: radial-gradient(#d6cfc2 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+.font-serif-title {
+  font-family: 'Fraunces', serif;
+}
+
+.paper-header {
+  background-color: rgba(250, 247, 242, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid #e2dacb;
+}
+
+.paper-card {
+  background-color: var(--surface-paper);
+  border: 2px solid #dfd7c8;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+}
+
+/* Botões Táteis */
+.btn-tactile-primary {
+  background-color: #fbbf24;
+  color: #0f172a;
+  border: 2px solid #0f172a;
+  box-shadow: 3px 3px 0px #0f172a;
+}
+
+.btn-tactile-primary:hover:not(:disabled) {
+  background-color: #f59e0b;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #0f172a;
+}
+
+.btn-tactile-primary:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #0f172a;
+}
+
+.btn-tactile-green {
+  background-color: #34d399;
+  color: #0f172a;
+  border: 2px solid #0f172a;
+  box-shadow: 3px 3px 0px #0f172a;
+}
+
+.btn-tactile-green:hover:not(:disabled) {
+  background-color: #10b981;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #0f172a;
+}
+
+.btn-tactile-green:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #0f172a;
+}
+
+/* Base do Tabuleiro */
+.board-mat {
+  background-color: var(--board-base);
+  border: 2px solid #cfc5b4;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.1);
+}
+
+/* Grid 13x13 (48 casas no perímetro) */
+.board-grid {
+  display: grid;
+  grid-template-columns: 1.32fr repeat(11, minmax(0, 1fr)) 1.32fr;
+  grid-template-rows: 1.32fr repeat(11, minmax(0, 1fr)) 1.32fr;
+  aspect-ratio: 1 / 1;
+  gap: 3px;
+}
+
+@media (min-width: 768px) {
+  .board-grid {
+    gap: 4px;
+  }
+}
+
+.board-center {
+  grid-column: 2 / 13;
+  grid-row: 2 / 13;
+  margin: 2px;
+}
+
+.center-card {
+  background-color: var(--surface-paper);
+  border: 2px solid #d5ccb9;
+  box-shadow: inset 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.dice-tray {
+  background-color: #ffffff;
+  border: 2px solid #e2dacb;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+}
+
+/* Casas Arredondadas com Cor Integrada */
+.tile-cell {
+  border-radius: 10px;
+  border-width: 1.5px;
+  border-style: solid;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 1px;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  user-select: none;
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.05);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+@media (min-width: 768px) {
+  .tile-cell {
+    border-radius: 13px;
+    padding: 3px 2px;
+  }
+}
+
+.tile-cell:hover {
+  z-index: 25;
+  transform: scale(1.16);
+  box-shadow: 0 10px 22px rgba(15, 23, 42, 0.2);
+}
+
+.tile-corner {
+  border-radius: 14px;
+  border-width: 2px;
+}
+
+@media (min-width: 768px) {
+  .tile-corner {
+    border-radius: 18px;
+  }
+}
+
+/* Paletas Integradas por Área */
+.theme-linguagens { background-color: #fef3c7; border-color: #f59e0b; color: #78350f; }
+.theme-humanas    { background-color: #e0f2fe; border-color: #0ea5e9; color: #0c4a6e; }
+.theme-artes      { background-color: #fce7f3; border-color: #ec4899; color: #831843; }
+.theme-esportes   { background-color: #ffedd5; border-color: #f97316; color: #7c2d12; }
+.theme-biologicas { background-color: #ffe4e6; border-color: #f43f5e; color: #881337; }
+.theme-exatas     { background-color: #fef9c3; border-color: #eab308; color: #713f12; }
+.theme-tecnologia { background-color: #d1fae5; border-color: #10b981; color: #064e3b; }
+.theme-honra      { background-color: #e0e7ff; border-color: #6366f1; color: #312e81; }
+.theme-servicos   { background-color: #f1f5f9; border-color: #64748b; color: #1e293b; }
+.theme-quiz       { background-color: #dbeafe; border-color: #3b82f6; color: #1e3a8a; }
+.theme-event      { background-color: #f3e8ff; border-color: #a855f7; color: #581c87; }
+.theme-tax        { background-color: #fee2e2; border-color: #ef4444; color: #7f1d1d; }
+.theme-corner     { background-color: #ffffff; border-color: #94a3b8; color: #0f172a; }
+
+.tile-current-turn {
+  outline: 2.5px solid #0f172a;
+  outline-offset: 1px;
+  z-index: 15;
+}
+
+/* Peões */
+.player-pawn {
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  border: 1.5px solid #0f172a;
+  box-shadow: 0 2px 3px rgba(15, 23, 42, 0.3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 7px;
+  line-height: 1;
+}
+
+@media (min-width: 768px) {
+  .player-pawn {
+    width: 17px;
+    height: 17px;
+    font-size: 9px;
+  }
+}
+
+/* Dados Físicos (Vencedor vs Descartado) */
+.board-die {
+  width: 46px;
+  height: 46px;
+  background-color: #ffffff;
+  border: 2px solid #0f172a;
+  border-radius: 13px;
+  box-shadow: 0 4px 0 #0f172a;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  padding: 5px;
+  gap: 2px;
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.die-winner {
+  background-color: #fef3c7;
+  border-color: #d97706;
+  box-shadow: 0 4px 0 #d97706;
+  transform: scale(1.08);
+}
+
+.die-discarded {
+  opacity: 0.38;
+  transform: scale(0.92);
+  box-shadow: 0 2px 0 #94a3b8;
+  border-color: #94a3b8;
+}
+
+.die-pip {
+  width: 6px;
+  height: 6px;
+  background-color: #0f172a;
+  border-radius: 9999px;
+  place-self: center;
+}
+
+.die-pip-red {
+  background-color: #dc2626;
+}
+
+@keyframes diceRollAnim {
+  0%   { transform: rotate(0deg) scale(1); }
+  25%  { transform: rotate(-16deg) scale(1.1); }
+  50%  { transform: rotate(16deg) scale(1.1); }
+  75%  { transform: rotate(-8deg) scale(1.04); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+.dice-tumble {
+  animation: diceRollAnim 0.35s ease-out;
+}
+
+/* Modais */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.68);
+  backdrop-filter: blur(4px);
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 50;
+}
+
+@keyframes modalEntrance {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-card {
+  animation: modalEntrance 0.2s ease-out forwards;
+}
+
+.custom-scrollbar::-webkit-scrollbar { width: 5px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: #f1ece1; border-radius: 8px; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 8px; }

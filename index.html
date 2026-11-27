@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jornada Escolar — 48 Casas & Provas Surpresas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="min-h-screen flex flex-col text-slate-800 antialiased selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- TOPO -->
+  <header class="paper-header sticky top-0 z-30 px-4 sm:px-6 py-3">
+    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-amber-400 border-2 border-slate-900 text-slate-900 flex items-center justify-center font-extrabold text-xl shadow-[2px_2px_0px_#0f172a]">
+          🎓
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-serif-title text-xl sm:text-2xl font-bold tracking-tight text-slate-900 leading-none">
+              Jornada Escolar
+            </h1>
+            <span class="hidden sm:inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-300">
+              48 Casas • Meta: 2.500 PC
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 mt-0.5">Cartas Desafio (JSON) + Provas Surpresas por Disciplina</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+        <div class="hidden lg:flex items-center gap-2 bg-white border border-slate-200 px-3 py-1.5 rounded-xl text-xs text-slate-600 shadow-xs">
+          <span id="deckStatusDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+          <span id="deckStatusText">Carregando perguntas.json...</span>
+        </div>
+
+        <label for="jsonFileInput" class="cursor-pointer bg-white hover:bg-slate-50 active:translate-y-0.5 border border-slate-300 text-xs sm:text-sm px-3.5 py-2 rounded-xl font-semibold text-slate-700 transition flex items-center gap-2 shadow-xs">
+          <span>📂 Trocar .JSON</span>
+          <input type="file" id="jsonFileInput" accept=".json" class="hidden" />
+        </label>
+
+        <button id="btnOpenRules" type="button" class="bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm px-3.5 py-2 rounded-xl font-semibold border border-slate-300 transition shadow-xs">
+          📖 Regras
+        </button>
+
+        <button id="btnNewGame" type="button" class="btn-tactile-primary text-xs sm:text-sm px-4 py-2 rounded-xl font-bold transition">
+          + Nova Partida
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ÁREA PRINCIPAL -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto p-2 sm:p-4 lg:p-5 grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+
+    <!-- TABULEIRO 13x13 (48 CASAS) -->
+    <section class="xl:col-span-8 w-full flex flex-col items-center">
+      <div class="board-mat w-full max-w-[960px] p-2 sm:p-3.5 rounded-[32px]">
+        <div id="boardGrid" class="board-grid w-full relative">
+
+          <!-- MIOLO CENTRAL -->
+          <div class="board-center center-card rounded-[26px] p-3 sm:p-6 flex flex-col justify-between items-center text-center relative overflow-hidden">
+            
+            <div class="z-10">
+              <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-amber-900 mb-1">
+                <span>🏆 Objetivo: Alcançar 2.500 PC</span>
+              </div>
+              <h2 class="font-serif-title text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight">
+                Jornada Escolar
+              </h2>
+            </div>
+
+            <!-- Resumo das Mecânicas -->
+            <div class="z-10 my-1 grid grid-cols-2 gap-3 sm:gap-4 w-full max-w-lg">
+              <div class="bg-sky-50 border-2 border-sky-200 p-2.5 sm:p-3 rounded-2xl text-left">
+                <div class="flex items-center justify-between mb-0.5">
+                  <span class="text-base sm:text-lg">🃏</span>
+                  <span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-sky-200 text-sky-900">
+                    +150 PC & +1/+2 Casas
+                  </span>
+                </div>
+                <div class="font-bold text-xs sm:text-sm text-slate-900">12 Cartas Desafio</div>
+                <div class="text-[10px] text-slate-600">Baralho do arquivo perguntas.json</div>
+              </div>
+
+              <div class="bg-rose-50 border-2 border-rose-200 p-2.5 sm:p-3 rounded-2xl text-left">
+                <div class="flex items-center justify-between mb-0.5">
+                  <span class="text-base sm:text-lg">📝</span>
+                  <span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-rose-200 text-rose-900">
+                    Erro = 2x PC p/ Dono
+                  </span>
+                </div>
+                <div class="font-bold text-xs sm:text-sm text-slate-900">Provas Surpresas</div>
+                <div class="text-[10px] text-slate-600">Perguntas da disciplina do campo</div>
+              </div>
+            </div>
+
+            <!-- Bandeja de Dados (2 Dados -> Mantém o Maior) -->
+            <div class="z-10 w-full max-w-md dice-tray rounded-3xl p-3 sm:p-4">
+              <div id="turnIndicator" class="text-xs sm:text-sm font-bold text-slate-800 mb-0.5">
+                Clique em "+ Nova Partida" para começar
+              </div>
+              <div id="diceRuleHint" class="text-[11px] text-slate-500 mb-2.5">
+                Role 2 dados — avança apenas o <strong>maior resultado</strong>
+              </div>
+
+              <div class="flex items-center justify-center gap-4 mb-3">
+                <div class="flex flex-col items-center gap-1">
+                  <div id="die1" class="board-die"></div>
+                  <span id="die1Tag" class="text-[10px] font-bold text-slate-400 h-3.5">Dado 1</span>
+                </div>
+
+                <span class="text-xs font-extrabold text-slate-400 uppercase">vs</span>
+
+                <div class="flex flex-col items-center gap-1">
+                  <div id="die2" class="board-die"></div>
+                  <span id="die2Tag" class="text-[10px] font-bold text-slate-400 h-3.5">Dado 2</span>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                <button id="btnRollDice" type="button" disabled class="flex-1 btn-tactile-green disabled:opacity-40 disabled:cursor-not-allowed font-extrabold py-2.5 px-4 rounded-2xl text-xs sm:text-sm">
+                  🎲 Jogar 2 Dados
+                </button>
+                <button id="btnUseJailPass" type="button" class="hidden bg-amber-300 hover:bg-amber-200 border-2 border-slate-900 text-slate-900 font-extrabold py-2.5 px-3 rounded-2xl text-xs">
+                  🎟️ Passe Livre
+                </button>
+                <button id="btnEndTurn" type="button" disabled class="bg-white hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-slate-800 font-bold py-2.5 px-4 rounded-2xl border-2 border-slate-300 transition text-xs sm:text-sm">
+                  Passar Vez ➔
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLUNA LATERAL (4 COLS) -->
+    <aside class="xl:col-span-4 w-full flex flex-col gap-4">
+
+      <!-- Placar -->
+      <div class="paper-card rounded-3xl p-4 sm:p-5">
+        <div class="flex items-center justify-between border-b border-slate-200/80 pb-2.5 mb-3">
+          <h3 class="font-bold text-slate-900 text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2">
+            <span>🏆</span> Placar (Meta: 2.500 PC)
+          </h3>
+          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800">
+            PC = Vitória | $ = Verba
+          </span>
+        </div>
+        <div id="playersContainer" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Ficha do Espaço -->
+      <div class="paper-card rounded-3xl p-4 sm:p-5">
+        <div class="flex items-center justify-between border-b border-slate-200/80 pb-2.5 mb-3">
+          <h3 class="font-bold text-slate-900 text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2">
+            <span>📌</span> Ficha do Espaço
+          </h3>
+          <span class="text-[11px] text-slate-400">Clique no tabuleiro</span>
+        </div>
+        <div id="tileInspector" class="text-sm text-slate-600">
+          Clique em qualquer casa do tabuleiro para ver detalhes, conquistar salas ou montar projetos.
+        </div>
+      </div>
+
+      <!-- Diário de Classe -->
+      <div class="paper-card rounded-3xl p-4 sm:p-5 flex-1">
+        <div class="flex items-center justify-between border-b border-slate-200/80 pb-2 mb-2.5">
+          <h3 class="font-bold text-slate-900 text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2">
+            <span>📒</span> Diário de Classe
+          </h3>
+          <button id="btnClearLog" type="button" class="text-[11px] font-semibold text-slate-400 hover:text-slate-700 transition">
+            Limpar
+          </button>
+        </div>
+        <div id="logContainer" class="h-44 overflow-y-auto space-y-1.5 text-xs pr-1 custom-scrollbar"></div>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- MODAL 1: CONFIGURAÇÃO DA PARTIDA -->
+  <div id="modalSetup" class="modal-backdrop flex">
+    <div class="modal-card max-w-md w-full bg-[#FAF7F2] rounded-3xl p-6 sm:p-7 border-2 border-slate-900 shadow-[6px_6px_0px_#0f172a]">
+      <div class="flex items-center gap-3 mb-2">
+        <div class="w-11 h-11 rounded-2xl bg-amber-400 border-2 border-slate-900 text-slate-900 flex items-center justify-center text-2xl font-bold shadow-[2px_2px_0px_#0f172a]">
+          🎓
+        </div>
+        <div>
+          <h2 class="font-serif-title text-2xl font-bold text-slate-900 leading-none">Nova Partida</h2>
+          <p class="text-xs text-slate-500 mt-1">48 Casas • Início: 0 PC e $ 2.000 de verba</p>
+        </div>
+      </div>
+
+      <div class="mt-5 mb-4">
+        <label for="selectPlayerCount" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+          Quantidade de Estudantes (2 a 6)
+        </label>
+        <select id="selectPlayerCount" class="w-full bg-white border-2 border-slate-300 rounded-2xl px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:border-slate-900">
+          <option value="2" selected>2 Estudantes</option>
+          <option value="3">3 Estudantes</option>
+          <option value="4">4 Estudantes</option>
+          <option value="5">5 Estudantes</option>
+          <option value="6">6 Estudantes</option>
+        </select>
+      </div>
+
+      <div id="playerNamesInputs" class="space-y-2.5 mb-6 max-h-64 overflow-y-auto pr-1"></div>
+
+      <button id="btnStartMatch" type="button" class="w-full btn-tactile-primary font-extrabold py-3.5 rounded-2xl text-sm">
+        Começar Ano Letivo 🚀
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 2: CARTA DESAFIO / PROVA SURPRESA -->
+  <div id="modalQuiz" class="modal-backdrop hidden">
+    <div class="modal-card max-w-lg w-full bg-[#FAF7F2] rounded-3xl overflow-hidden border-2 border-slate-900 shadow-[8px_8px_0px_#0f172a]">
+      <div id="quizHeaderBar" class="bg-sky-200 border-b-2 border-slate-900 px-6 py-4 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span id="quizHeaderIcon" class="text-2xl">🃏</span>
+          <div>
+            <span id="quizModeLabel" class="text-[10px] uppercase tracking-widest font-extrabold text-sky-900 block">Carta Desafio</span>
+            <h3 id="quizDiscipline" class="font-bold text-sm sm:text-base text-slate-900 leading-tight">Disciplina</h3>
+          </div>
+        </div>
+        <span id="quizRewardTag" class="px-3 py-1 rounded-full bg-amber-300 border border-slate-900 text-slate-900 font-extrabold text-xs shrink-0">
+          +150 PC
+        </span>
+      </div>
+
+      <div class="p-6">
+        <p id="quizSubtitle" class="hidden text-xs font-semibold text-slate-600 bg-white border border-slate-200 rounded-xl p-2.5 mb-3"></p>
+
+        <p id="quizQuestionText" class="text-base sm:text-lg font-bold text-slate-900 mb-5 leading-snug">
+          Enunciado da pergunta?
+        </p>
+
+        <div id="quizOptionsList" class="space-y-2.5 mb-5"></div>
+
+        <div id="quizResultBanner" class="hidden p-3.5 rounded-2xl text-sm font-semibold mb-4"></div>
+
+        <button id="btnCloseQuiz" type="button" class="hidden w-full btn-tactile-primary font-bold py-3 rounded-2xl text-sm">
+          Continuar Jogada ➔
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: REGRAS -->
+  <div id="modalRules" class="modal-backdrop hidden">
+    <div class="modal-card max-w-2xl w-full bg-[#FAF7F2] rounded-3xl p-6 sm:p-7 border-2 border-slate-900 shadow-[8px_8px_0px_#0f172a] max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between border-b-2 border-slate-200 pb-3 mb-4">
+        <h2 class="font-serif-title text-2xl font-bold text-slate-900">📖 Regras — Jornada Escolar (48 Casas)</h2>
+        <button id="btnCloseRules" type="button" class="w-8 h-8 rounded-full bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-bold">
+          ✕
+        </button>
+      </div>
+      <div class="overflow-y-auto space-y-3 text-xs sm:text-sm text-slate-700 pr-2 leading-relaxed">
+        <p><strong>🏆 Objetivo (2.500 Pontos de Conhecimento):</strong> Todos começam com <strong>0 PC</strong> e <strong>$ 2.000 de verba</strong>. O primeiro jogador a atingir <strong>2.500 PC</strong> vence a partida!</p>
+        <p><strong>🎲 Rolagem de 2 Dados (Maior Valor):</strong> Você joga 2 dados, mas avança apenas o <strong>maior resultado</strong>. Tirar duplas dá jogada extra (3 duplas seguidas levam à Diretoria).</p>
+        <p><strong>🃏 Casas de Carta Desafio (12 casas):</strong> Usam as cartas do arquivo <code>perguntas.json</code>. Ao acertar, você ganha <strong>+150 PC</strong> e avança <strong>+1 ou +2 casas</strong> extras!</p>
+        <p><strong>📝 Provas Surpresas nos Campos Conquistados:</strong> Cada sala e serviço escolar já possui seu próprio banco de perguntas temáticas. Quando um oponente pisar no seu campo:</p>
+        <ul class="list-disc pl-5 space-y-1">
+          <li><strong>Se o oponente ERRAR:</strong> O dono do campo ganha o <strong>dobro de PC (+300 PC)</strong> — e esse valor sobe +50 PC para cada Projeto ou Feira de Ciências montada no local!</li>
+          <li><strong>Se o oponente ACERTAR:</strong> O próprio oponente ganha <strong>+150 PC</strong> e o dono do campo não pontua.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: VITÓRIA -->
+  <div id="modalVictory" class="modal-backdrop hidden">
+    <div class="modal-card max-w-md w-full bg-[#FAF7F2] rounded-3xl p-7 border-2 border-slate-900 shadow-[8px_8px_0px_#0f172a] text-center">
+      <div class="text-5xl mb-3">🏆</div>
+      <span class="inline-block px-3 py-1 rounded-full bg-amber-300 border border-slate-900 text-xs font-extrabold uppercase mb-2">
+        Meta de 2.500 PC Atingida!
+      </span>
+      <h2 id="victoryWinnerName" class="font-serif-title text-3xl font-bold text-slate-900 mb-2">
+        Estudante Venceu!
+      </h2>
+      <p id="victoryStats" class="text-sm text-slate-600 mb-6">
+        Conquistou o ano letivo com maestria.
+      </p>
+      <button id="btnVictoryNewGame" type="button" class="w-full btn-tactile-primary font-extrabold py-3.5 rounded-2xl text-sm">
+        Jogar Novamente 🔄
+      </button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

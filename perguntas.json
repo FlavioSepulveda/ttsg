@@ -1,0 +1,275 @@
+[
+  {
+    "disciplina": "História — Segunda Guerra Mundial",
+    "pergunta": "Qual a data que começou a Segunda Guerra Mundial?",
+    "opcoes": ["1 de setembro de 1939", "2 de setembro de 1945", "7 de dezembro de 1941", "28 de julho de 1914"],
+    "correta": 0,
+    "bonusCasas": 1
+  },
+  {
+    "disciplina": "História — Segunda Guerra Mundial",
+    "pergunta": "Quais foram os países que invadiram a Polônia em 1939?",
+    "opcoes": ["França e Reino Unido", "Itália e Turquia", "Finlândia e Espanha", "Alemanha e União Soviética"],
+    "correta": 3,
+    "bonusCasas": 1
+  },
+  {
+    "disciplina": "História — Segunda Guerra Mundial",
+    "pergunta": "Quem era o líder que virou chanceler da Alemanha nazista em 1933?",
+    "opcoes": ["Josef Stalin", "Adolf Hitler", "Benito Mussolini", "Winston Churchill"],
+    "correta": 1,
+    "bonusCasas": 1
+  },
+  {
+    "disciplina": "História — Segunda Guerra Mundial",
+    "pergunta": "Qual país era governado por Benito Mussolini?",
+    "opcoes": ["Itália", "União Soviética", "Alemanha", "Japão"],
+    "correta": 0,
+    "bonusCasas": 1
+  },
+  {
+    "disciplina": "História — Segunda Guerra Mundial",
+    "pergunta": "Qual foi o principal grupo de países que se formou para lutar contra o Eixo na Segunda Guerra Mundial?",
+    "opcoes": ["Santa Aliança", "Tríplice Aliança", "Potências Centrais", "Aliados"],
+    "correta": 3,
+    "bonusCasas": 1
+  },
+  {
+    "disciplina": "História — Segunda Guerra Mundial",
+    "pergunta": "Qual país foi invadido pela União Soviética em novembro de 1939, antes de participar da Segunda Guerra Mundial ao lado da Alemanha?",
+    "opcoes": ["Finlândia", "Suécia", "Brasil", "Portugal"],
+    "correta": 0,
+    "bonusCasas": 2
+  },
+  {
+    "disciplina": "História — Segunda Guerra Mundial",
+    "pergunta": "Qual país foi atacado em Pearl Harbor em 1941, que após esse ataque iria declarar guerra ao Eixo?",
+    "opcoes": ["França", "Alemanha", "Estados Unidos", "Reino Unido"],
+    "correta": 2,
+    "bonusCasas": 1
+  },
+  {
+    "disciplina": "História — Segunda Guerra Mundial",
+    "pergunta": "Quem era o líder da União Soviética que liderou o país durante a Segunda Guerra Mundial?",
+    "opcoes": ["Nikita Khrushchev", "Vladimir Lenin", "Mikhail Gorbachev", "Josef Stalin"],
+    "correta": 3,
+    "bonusCasas": 1
+  },
+  {
+    "disciplina": "História — Segunda Guerra Mundial",
+    "pergunta": "Em que ano terminou a Segunda Guerra Mundial?",
+    "opcoes": ["1944", "1943", "1945", "1948"],
+    "correta": 2,
+    "bonusCasas": 1
+  },
+  {
+    "disciplina": "História — Segunda Guerra Mundial",
+    "pergunta": "Qual cidade japonesa recebeu a primeira bomba atômica usada em guerra?",
+    "opcoes": ["Tóquio", "Kyoto", "Osaka", "Hiroshima"],
+    "correta": 3,
+    "bonusCasas": 1
+  },
+  {
+    "disciplina": "História — Segunda Guerra Mundial",
+    "pergunta": "Qual nome dado à maior operação por terra lançada pela Alemanha nazista contra a União Soviética em 22 de junho de 1941?",
+    "opcoes": ["Operação Tempestade no Deserto", "Operação Bagration", "Operação Carne Picada", "Operação Barbarossa"],
+    "correta": 3,
+    "bonusCasas": 2
+  },
+  {
+    "disciplina": "História — Segunda Guerra Mundial",
+    "pergunta": "Qual foi o nome do desembarque aliado na Normandia, em 1944?",
+    "opcoes": ["Operação Barbarossa", "Operação Market Garden", "Operação Torch", "Operação Overlord"],
+    "correta": 3,
+    "bonusCasas": 2
+  },
+  {
+    "disciplina": "História — Segunda Guerra Mundial",
+    "pergunta": "Qual organização internacional foi criada em 1945, após a Segunda Guerra Mundial?",
+    "opcoes": ["Liga das Nações", "OTAN", "União Europeia", "Organização das Nações Unidas (ONU)"],
+    "correta": 3,
+    "bonusCasas": 1
+  },
+  {
+    "disciplina": "Matemática — Fatorial",
+    "pergunta": "Quanto é 2!?",
+    "opcoes": ["1", "2", "4"],
+    "correta": 1,
+    "bonusCasas": 1
+  },
+  {
+    "disciplina": "Matemática — Fatorial",
+    "pergunta": "Quanto é 3!?",
+    "opcoes": ["3", "6", "9"],
+    "correta": 1,
+    "bonusCasas": 1
+  },
+  {
+    "disciplina": "Matemática — Fatorial",
+    "pergunta": "Quanto é 4!?",
+    "opcoes": ["12", "20", "24"],
+    "correta": 2,
+    "bonusCasas": 1
+  },
+  {
+    "disciplina": "Matemática — Fatorial",
+    "pergunta": "Quanto é 5!?",
+    "opcoes": ["60", "100", "120"],
+    "correta": 2,
+    "bonusCasas": 1
+  },
+  {
+    "disciplina": "Matemática — Fatorial",
+    "pergunta": "Quanto é 6!?",
+    "opcoes": ["120", "360", "720"],
+    "correta": 2,
+    "bonusCasas": 2
+  },
+  {
+    "disciplina": "Matemática — Fatorial",
+    "pergunta": "Quanto é 1!?",
+    "opcoes": ["0", "1", "2"],
+    "correta": 1,
+    "bonusCasas": 1
+  },
+  {
+    "disciplina": "Matemática — Fatorial",
+    "pergunta": "Quanto é 0!?",
+    "opcoes": ["0", "1", "10"],
+    "correta": 1,
+    "bonusCasas": 2
+  },
+  {
+    "disciplina": "Matemática — Fatorial",
+    "pergunta": "Quanto é 3! + 2!?",
+    "opcoes": ["6", "8", "10"],
+    "correta": 1,
+    "bonusCasas": 1
+  },
+  {
+    "disciplina": "Matemática — Fatorial",
+    "pergunta": "Quanto é 4! − 3!?",
+    "opcoes": ["12", "18", "20"],
+    "correta": 1,
+    "bonusCasas": 1
+  },
+  {
+    "disciplina": "Matemática — Fatorial",
+    "pergunta": "Quanto é 2! × 3!?",
+    "opcoes": ["8", "12", "18"],
+    "correta": 1,
+    "bonusCasas": 1
+  },
+  {
+    "disciplina": "Matemática — Fatorial",
+    "pergunta": "Quanto é 5! − 4!?",
+    "opcoes": ["84", "96", "100"],
+    "correta": 1,
+    "bonusCasas": 2
+  },
+  {
+    "disciplina": "Matemática — Fatorial",
+    "pergunta": "Quanto é 3! + 4!?",
+    "opcoes": ["24", "28", "30"],
+    "correta": 2,
+    "bonusCasas": 1
+  },
+  {
+    "disciplina": "Matemática — Fatorial",
+    "pergunta": "Quanto é 6! − 5!?",
+    "opcoes": ["480", "600", "720"],
+    "correta": 1,
+    "bonusCasas": 2
+  },
+  {
+    "disciplina": "Matemática — Potenciação",
+    "pergunta": "Quanto é 2³?",
+    "opcoes": ["6", "8", "12"],
+    "correta": 1,
+    "bonusCasas": 1
+  },
+  {
+    "disciplina": "Matemática — Potenciação",
+    "pergunta": "Quanto é 3²?",
+    "opcoes": ["6", "9", "12"],
+    "correta": 1,
+    "bonusCasas": 1
+  },
+  {
+    "disciplina": "Matemática — Potenciação",
+    "pergunta": "Quanto é 5²?",
+    "opcoes": ["15", "20", "25"],
+    "correta": 2,
+    "bonusCasas": 1
+  },
+  {
+    "disciplina": "Matemática — Potenciação",
+    "pergunta": "Quanto é 2⁵?",
+    "opcoes": ["16", "32", "64"],
+    "correta": 1,
+    "bonusCasas": 1
+  },
+  {
+    "disciplina": "Matemática — Potenciação",
+    "pergunta": "Quanto é 10²?",
+    "opcoes": ["20", "100", "1000"],
+    "correta": 1,
+    "bonusCasas": 1
+  },
+  {
+    "disciplina": "Matemática — Potenciação",
+    "pergunta": "Quanto é 4³?",
+    "opcoes": ["16", "48", "64"],
+    "correta": 2,
+    "bonusCasas": 2
+  },
+  {
+    "disciplina": "Matemática — Potenciação",
+    "pergunta": "Quanto é 6²?",
+    "opcoes": ["30", "36", "42"],
+    "correta": 1,
+    "bonusCasas": 1
+  },
+  {
+    "disciplina": "Matemática — Potenciação",
+    "pergunta": "Quanto é 3³?",
+    "opcoes": ["9", "18", "27"],
+    "correta": 2,
+    "bonusCasas": 1
+  },
+  {
+    "disciplina": "Matemática — Potenciação",
+    "pergunta": "Quanto é 7²?",
+    "opcoes": ["42", "49", "56"],
+    "correta": 1,
+    "bonusCasas": 1
+  },
+  {
+    "disciplina": "Matemática — Potenciação",
+    "pergunta": "Quanto é 2⁶?",
+    "opcoes": ["16", "32", "64"],
+    "correta": 2,
+    "bonusCasas": 2
+  },
+  {
+    "disciplina": "Matemática — Potenciação",
+    "pergunta": "Quanto é 5³?",
+    "opcoes": ["75", "100", "125"],
+    "correta": 2,
+    "bonusCasas": 2
+  },
+  {
+    "disciplina": "Matemática — Potenciação",
+    "pergunta": "Quanto é 8²?",
+    "opcoes": ["32", "64", "72"],
+    "correta": 1,
+    "bonusCasas": 1
+  },
+  {
+    "disciplina": "Matemática — Potenciação",
+    "pergunta": "Quanto é 10³?",
+    "opcoes": ["100", "1000", "10000"],
+    "correta": 1,
+    "bonusCasas": 1
+  }
+]
